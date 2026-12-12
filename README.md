@@ -1,5 +1,7 @@
 # Upper bounds for non-midpoint reducible sets in small groups
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25118661.svg)](https://doi.org/10.5281/zenodo.25118661)
+
 This repository has computations that bound the largest **non-midpoint reducible** subsets of some small finite abelian groups, together with everything needed to check them.
 
 These sets come from C. Elsholtz and A. Roth, *A tower of reducible sets and new lower bounds for three-term progression-free sets in F_p^n and in the integers*, arXiv:2611.40206 (2026). A set S is reducible if its points can be removed one by one so that no removed point is the midpoint of two distinct points that are still there. Write M(G) for the size of the largest reducible subset of a finite group G, and v_d for the largest volume of a measurable reducible subset of the torus [0,1)^d.
@@ -52,6 +54,10 @@ Both systems' counts agree exactly wherever they can be compared:
 - `programs/` has the C sources of the exhaustive searches, one folder per group. Compile with `gcc -O3 -march=native` and add `-fopenmp` for `programs/z15/g15b.c`. `logs/` has their outputs.
 - (Z/7)^2: the 11 CNF files and LRAT certificates of the upper bound are in `certificates/`. They were verified with `cake_lpr`, a formally verified checker, with `lrat-trim`, and with a separate RUP checker (`programs/z7/lratcheck.c`). `programs/z7/mred.c` repeats the search without SAT.
 - (Z/15)^2 ≤ 83: `programs/z15/g15a.c` runs in about 15 minutes on two cores. (Z/15)^2 ≤ 81: `programs/z15/cover82.py` checks that every weight profile of an 82-point set falls into one of four cases, and `programs/z15/g15b.c` rules out each case. It takes about 10 minutes on 24 cores.
+
+## How to cite
+
+Faruk Eren Çıracıoğlu, *Upper bounds for non-midpoint reducible sets in small abelian groups* (2026), Zenodo, https://doi.org/10.5281/zenodo.25118661. That DOI always points to the latest version; version 1.0.0 is https://doi.org/10.5281/zenodo.25118662.
 
 ## Licence
 

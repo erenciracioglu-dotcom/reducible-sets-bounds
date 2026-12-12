@@ -6,6 +6,7 @@ authors:
     given-names: "Faruk Eren"
     affiliation: "Independent Researcher, Türkiye"
 date-released: 2026-12-12
+doi: 10.5281/zenodo.25118661
 license: MIT
 repository-code: "https://github.com/erenciracioglu-dotcom/reducible-sets-bounds"
 keywords: ["non-midpoint reducible sets", "three-term progressions", "Erdős problem 142", "computer-assisted proof", "LRAT"]
