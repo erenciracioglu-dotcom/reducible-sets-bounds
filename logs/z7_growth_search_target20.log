@@ -1,2 +1,9 @@
 1797060790
   base third=(0,1): nodes 83511357, sets reaching target 0
+  base third=(2,0): nodes 125115865, sets reaching target 0
+  base third=(3,0): nodes 72604901, sets reaching target 0
+  base third=(5,0): nodes 71656042, sets reaching target 0
+  base third=(6,0): nodes 124274647, sets reaching target 0
+m=7 target=20 mode=1: nodes=477162812  sets_reaching_target=0  best_seen=16
+example (growth order): (0,0) (1,0) (0,1) (0,2) (0,3) (6,6) (1,1) (2,6) (2,0) (1,6) (3,6) (1,2) (6,5) (3,5) (2,5) (2,1)
+1797061024
