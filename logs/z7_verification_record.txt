@@ -1,0 +1,22 @@
+Verification record: M(7,2) <= 19 (no reducible 20-point subset of (Z/7)^2)
+Date: 12 Dec 2026. Done by Claude for Eren. Astra (GPT-6.3) produced the 11 CNF + LRAT proof files.
+
+Input: reducibility7_LRAT.zip  sha256 90D3C88AEC05F45275DEDCB177D8BDDFB0003A45B386B6C39EDEA61FA2358D0A
+       reducibility_replay.zip sha256 219D2E2EA342B2828AC46BC068A3764A391A436ACC0C964248829083E90D196A
+
+1. Claude's own exhaustive growth search (mred.c, written 11 Dec): no 20-point set; 19-point sets exist.
+   Controls: reproduces M(3,2)=4 (54 sets) and M(5,2)=10 (exactly 88,000 labelled 10-sets, 0 with 11).
+2. Claude's own LRAT checker (lratcheck.c, written from the format definition; passes accept/reject
+   controls): all 11 proofs VERIFIED, 2,464,275 RUP steps in total (matches Astra's count).
+3. Claude's own regeneration of the case split and encoding (regen7.py / cover7.py): exactly 11 valid
+   removal prefixes; each is covered by a verified-UNSAT CNF that is equivalent to Claude's encoding
+   (only harmless boundary clauses of the counting part differ: units -D(n,j) and their 3-literal forms).
+4. Outside checkers, built from official sources:
+   - lrat-trim 0.2.1-rc3 (github.com/arminbiere/lrat-trim, commit 4231949): all 11 "s VERIFIED".
+   - cake_lpr (formally verified in CakeML; github.com/tanyongkiam/cake_lpr, commit 033aad5; source
+     files match the published sha256 manifest): all 11 "s VERIFIED UNSAT".
+   Negative controls: a truncated proof is not verified; an empty proof is not verified.
+
+Remaining trust (for a paper): the short mathematical argument that the 11 removal prefixes cover all
+cases (affine normalisation of the first two removed points and the first point off their line) and
+that every clause holds for any real solution. Both were re-derived independently by Claude.

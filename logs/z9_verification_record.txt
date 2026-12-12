@@ -1,0 +1,22 @@
+Verification record: M(9,2) = 30 (largest non-midpoint reducible subset of (Z/9)^2)
+Date: 12 Dec 2026. Independent check by Claude of Astra's (GPT-6.3) claim.
+
+Lower bound (>= 30):
+- Astra's 30-point removal order (index x+9y) checked directly: valid.
+- Claude's block search (cos9b) found a different 30-point set; checked directly: valid.
+
+Upper bound (no 31-point set), Claude's own implementation (pre9b.c / pre9w.c, not Astra's code):
+- Method: removal-prefix normalisation (first removed point -> 0, then one representative per orbit of
+  the linear stabiliser in GL(2,Z/9)); 4-point prefixes give 252 cases (same count as Astra; 14 for
+  3-point prefixes, also matching). Necessary conditions used: prefix exclusions, prefix conflict
+  pairs, tail reducibility (peeling), and every block (coset of 3(Z/9)^2) meets S in a cap.
+- Run on Eren's PC, 24 parallel workers, 08:31:12-08:32:09 (57 s wall, ~1000 CPU-s),
+  438,743,482 search nodes in total; all 252 cases finished, none found a 31-point set,
+  no invalid or missing case (case list regenerated on the PC; content identical to the cloud copy).
+- Controls: identical node counts between the cloud (gcc) and PC (MSVC) builds on test cases;
+  positive control: on the case containing Astra's witness, target 30 finds a valid 30-point set (12 s).
+- An earlier, weaker method (cos9b, block search without prefix constraints) was too slow and was
+  stopped after 34 minutes without results; it is not part of this verification.
+
+Conclusion: M(9,2) = 30 (two independent implementations agree: Astra's and Claude's).
+Consequence (Elsholtz-Roth Prop. 7.5(b)): v_2 <= 30/81 = 0.370370...
