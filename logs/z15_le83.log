@@ -1,0 +1,13 @@
+reducible subsets of F5^2: size 9: 313500 (Astra 313,500), size 10: 88000 (paper 88,000)
+containing 0 with no antipodal pair: size 9: 35160 (Astra 35,160), size 10: 6640 (6,640)
+GL(2,5) orbit representatives: size 9: 699 (Astra 699), size 10: 189 (189)
+case I (10,10,9): (L1,L2) pairs 73799, tests 490025360, hits so far 66
+case II (9,10,10): (L1,L2) pairs 3540, tests 124466400, hits so far 82
+normalized hits: case I 66 (Astra 66 of 490,025,360), case II 16 (Astra 16 of 124,466,400); tests 490025360 / 124466400
+labelled (10,10,9) line configurations: 1656000 (expected 4,968,000 / 3 = 1,656,000)
+sample re-test of expanded configurations: 0 bad
+affine orbits of 29-point line configurations: 69 (Astra 69); first row 40182 7467648 8060963
+triangle joins tested: 418, reducible 57-point triangles: 112
+largest number of single-point extensions in one empty row: 1; 9-row extension tests: 0, reducible: 0
+4-cycle joins tested: 39604, reducible 76-point 4-cycles: 0
+RESULT: no reducible 84-point set in Z_15^2, so M(15,2) <= 83

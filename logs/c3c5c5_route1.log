@@ -1,0 +1,6 @@
+reducible 10-subsets of F_5^2: 88000 (published: 88000)
+10-sets containing 0 with no symmetric pair: 6640
+GL(2,5) orbits of X: 15 (|GL(2,5)| = 480)
+compatible (Y,Z) pairs: 1668000
+  orbit 10/15 done, tests so far 16680000, hits 0
+total 30-set tests: 25020000, reducible: 0

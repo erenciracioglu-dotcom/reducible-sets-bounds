@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\M}{\operatorname{M}}
+\newcommand{\UPPERFIFTEEN}{81}
+\newcommand{\UPPERFIFTEENDEC}{0.36}
+\newcommand{\CTWO}{2.428}
+\newcommand{\FIFTEENEIGHTYONE}{\emph{No 82-point set.} Let $w_a=|S_a|$, so that $\sum_a w_a=82$. Running through the $\binom{16}{8}=12{,}870$ possible deficit vectors $(10-w_a)_a$ shows that every such profile contains one of four configurations:
+(I) three collinear full rows;
+(II) a full row $S_c$ and three lines through $c$ whose other two rows each have at least $9$ points;
+(III) three full rows over non-collinear points whose three side completions (the third rows on the lines they span) have at least $9$, $8$ and $8$ points in some order, together with a further row of at least $9$ points;
+(IV) points $A,B,D$ not on a line such that, with $E=B+D-A$, the three lines $DA$, $AB$, $BE$ each carry $29$ points.
+Case (I) contradicts (c). In cases (II) and (III), taking subsets of the prescribed sizes gives a reducible $64$-point subset $S_0\subseteq S$. We enumerated all such $S_0$ up to symmetry, using complete catalogues of the line configurations of types $(10,9,9)$ ($14{,}761$ normalized solutions) and $(10,10,8)$ ($3{,}797$ normalized solutions), together with single-point extension filters. Only a handful of reducible $S_0$ exist, and each has $|E(S_0)|\le 10$ in case (II) and $|E(S_0)|\le 11$ in case (III), so $|S|\le 75$ by Lemma~\ref{lem:basic}(v). In case (IV) the seven rows on the three lines never form a reducible set ($653{,}064$ cases). Hence $\M((\Z/15)^2)\le 81$.}
+
+
+\title{Upper bounds for non-midpoint reducible sets\\ in small abelian groups}
+\author{Faruk Eren \c{C}\i rac\i o\u{g}lu\\ \small Independent Researcher, T\"urkiye}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite abelian group $G$ let $\M(G)$ be the size of the largest non-midpoint reducible subset of $G$, in the sense of Elsholtz and Roth.
+We show that $\M((\Z/7)^2)=19$, $\M((\Z/9)^2)=30$, $\M(C_3\times C_5^2)=29$, $\M(C_3^2\times C_9)=26$ and $77\le \M((\Z/15)^2)\le \UPPERFIFTEEN$.
+By a proposition of Elsholtz and Roth, these improve the upper bounds for the largest area of a reducible subset of the two-dimensional torus from $2/5$ to $\UPPERFIFTEEN/225$, and for the largest volume in dimension three from $1/3$ to $25/81$.
+All results are computer-assisted. Each was obtained by one program and re-derived by a second, independently written one. The computations were carried out with two AI systems, GPT-6.3 Astra and Claude; Section~\ref{sec:prov} says which system did what.
+\end{abstract}
+
+\section{Setting and results}
+
+Following Elsholtz and Roth \cite[Definition 2.1]{ER}, a point $y$ of a set $S$ in an abelian group is a \emph{mid-point} of $S$ if $x+z=2y$ for some distinct $x,z\in S$. The set $S$ is \emph{(non-mid-point) reducible} if every non-empty finite subset of $S$ has a point that is not one of its mid-points. Equivalently, the points of a finite $S$ can be listed as $s_1,\dots,s_N$ so that each $s_i$ is not a mid-point of $\{s_i,\dots,s_N\}$ (a \emph{removal order}). Reversing such a list gives a \emph{growth order}: each point is not the mid-point of two earlier points.
+
+For a finite abelian group $G$ write $\M(G)$ for the largest size of a reducible subset of $G$, and write $\M(m,d)=\M((\Z/m)^d)$. Let $v_d$ be the supremum of the volumes of measurable reducible subsets of the torus $[0,1)^d$. Elsholtz and Roth prove \cite[Prop.~7.5(b)]{ER}
+\begin{equation}\label{eq:75}
+v_d \le \M(m,d)/m^d \qquad (m\ge 2),
+\end{equation}
+show that the reducible subsets of $\F_3^d$ are exactly the caps, and compute $\M(5,2)=10$ \cite[Prop.~7.2]{ER}. This gives $v_2\le 2/5$ and $v_3\le 1/3$ \cite[Cor.~7.6]{ER}, while the best constructions give $v_2\ge 0.2943$ and $v_3\ge 0.1658$ \cite{ER}. Their Open Problem~4 asks for the value of $v_2$.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item[(a)] $\M((\Z/7)^2)=19$.
+\item[(b)] $\M((\Z/9)^2)=30$.
+\item[(c)] $\M(C_3\times C_5^2)=29$.
+\item[(d)] $77\le \M((\Z/15)^2)\le \UPPERFIFTEEN$.
+\item[(e)] $\M(C_3^2\times C_9)=26$, and consequently $\M((\Z/9)^3)\le 225$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}
+$v_2\le \UPPERFIFTEEN/225\approx \UPPERFIFTEENDEC$ and $v_3\le 25/81\approx 0.3086$.
+\end{corollary}
+
+\begin{remark}
+By \cite[Thm.~1.2, Prop.~6.2]{ER} a reducible set of volume $v$ in dimension $d$ yields the Behrend-type constant $C=2\sqrt{(2/d)\log_2(1/v)}$ in $r_3(N)\ge N\,2^{-(C+o(1))\sqrt{\log_2 N}}$. Hence no reducible set in dimension two can give $C<\CTWO$ (the bound $2/5$ gave $2.300$), and none in dimension three can give $C<2.127$ (previously $2.056$). The two-dimensional set of area $0.2943$ gives $C\approx 2.657$. These results do not touch the asymptotic question of Erd\H{o}s Problem~\#142 \cite{EP}; they limit what this construction can achieve in low dimensions.
+\end{remark}
+
+\section{General facts used throughout}
+
+All groups below have odd order, so the mid-point of $x$ and $z$ is the unique $y$ with $2y=x+z$.
+
+\begin{lemma}\label{lem:basic}
+Let $S$ be a finite subset of a finite abelian group $G$ of odd order.
+\begin{enumerate}
+\item[(i)] Every subset of a reducible set is reducible, and every affine bijection $x\mapsto \varphi(x)+c$ with $\varphi\in\mathrm{Aut}(G)$ preserves reducibility.
+\item[(ii)] (Peeling) $S$ is reducible if and only if repeatedly deleting any point that is not a mid-point of the current set eventually deletes all of $S$. Indeed, deleting points never turns a non-mid-point into a mid-point, so the order of deletions does not matter.
+\item[(iii)] (First deletion) If $S$ is reducible and $s$ is a first point in a removal order, then $S-s$ contains $0$ and contains no pair $\{u,-u\}$ with $u\ne 0$.
+\item[(iv)] (Cosets) If $H\le G$, then $|S\cap(x+H)|\le \M(H)$ for every coset $x+H$.
+\item[(v)] (Extensions) If $S_0\subseteq S$ are both reducible, then every $x\in S\setminus S_0$ lies in $E(S_0)=\{x\notin S_0: S_0\cup\{x\}\text{ is reducible}\}$, so $|S|\le |S_0|+|E(S_0)|$.
+\end{enumerate}
+\end{lemma}
+
+All exhaustive searches below test reducibility with the peeling procedure (ii).
+
+\section{Proofs}
+
+\subsection*{(a) $(\Z/7)^2$}
+A 19-point example is listed in the repository. For the upper bound we give two independent proofs.
+(1) A growth-order search: by affine invariance the first two points of a growth order may be taken to be $(0,0)$ and $(1,0)$, and the third to be $(0,1)$ or $(a,0)$. The search visits $477{,}162{,}812$ nodes and finds no reducible 20-point set; it finds 19-point sets.
+(2) The first deleted points of a hypothetical 20-point set are normalized in the same way, giving 11 cases. Each case is a SAT instance whose unsatisfiability is certified by an LRAT proof (about $2.46$ million steps in total). All 11 certificates were verified with \texttt{cake\_lpr} \cite{cakelpr}, a checker verified in CakeML, with \texttt{lrat-trim} \cite{lrattrim}, and with a separately written RUP checker. The case split was regenerated independently and checked to cover all prefixes.
+
+\subsection*{(b) $(\Z/9)^2$}
+A 30-point example is listed in the repository. For the upper bound let $H=3(\Z/9)^2\cong\F_3^2$. By Lemma~\ref{lem:basic}(iv) and \cite[Prop.~7.2(a)]{ER}, $S$ meets each of the nine cosets of $H$ in a cap, that is, in one of $172$ subsets of size at most four. The search fixes the first four deleted points up to affine maps ($252$ cases), branches on these coset patterns and prunes by a matching bound on incompatible points. It visits $438{,}743{,}482$ nodes and finds no reducible 31-point set. A positive control with target 30 finds valid 30-point sets.
+
+\subsection*{(c) $C_3\times C_5^2$}
+Write the group as three layers $\{t\}\times\F_5^2$, $t\in\Z/3$. Each layer meets a reducible set in at most $\M(5,2)=10$ points, so a 30-point set has three full layers. By Lemma~\ref{lem:basic}(iii) we may put a first deleted point at the origin of layer $0$. Then layer $0$ is a reducible $10$-set $X\ni 0$ with no pair $\{u,-u\}$ ($6{,}640$ choices), and layers $1,2$ are reducible $10$-sets $Y,Z$ with $Z\cap(-Y)=\emptyset$ ($1{,}668{,}000$ ordered pairs). Taking $X$ up to $\mathrm{GL}(2,5)$ leaves $15$ classes and $25{,}020{,}000$ candidate sets; taking $Y$ up to $\mathrm{GL}(2,5)$ instead leaves $189$ classes and $23{,}505{,}600$ candidates. Neither search finds a reducible set. A 29-point example is listed in the repository.
+
+\subsection*{(d) $(\Z/15)^2$}
+By the Chinese remainder theorem $(\Z/15)^2\cong\F_3^2\times\F_5^2$. For $a\in\F_3^2$ let $S_a\subseteq\F_5^2$ be the \emph{row} of $S$ over $a$, so $|S_a|\le 10$. For a line $\{p,p+e,p+2e\}$ of $\F_3^2$, the map $(t,v)\mapsto(p+te,v)$ identifies $C_3\times\F_5^2$ with the union of the three rows, preserving mid-points. So by (c) the three rows on any line contain at most $29$ points together, and the full rows (size $10$) form a cap in $\mathrm{AG}(2,3)$. Since caps there have at most four points, $|S|\le 4\cdot 10+5\cdot 9=85$.
+
+\emph{No 84-point set.} An 84-point set has three full rows and six of size $9$, or four full rows, four of size $9$ and one of size $8$. Join two full rows by an edge if the third row on their line has size $9$. In the first case the three full rows form a triangle of edges. In the second case the four full rows form a cap, and the only missing edges are those whose third point carries the $8$; they form a matching, so the graph contains a triangle unless it is a 4-cycle.
+Every edge is a $(10,10,9)$ \emph{line configuration}: a reducible set in $C_3\times\F_5^2$ with layers of sizes $10,10,9$. We classified these with the method of (c): $490{,}025{,}360+124{,}466{,}400$ normalized candidates give $66+16$ solutions, which expand to $1{,}656{,}000$ labelled configurations forming $69$ affine classes. Joining three configurations into a triangle gives $418$ cases, of which $112$ are reducible 57-point sets $S_0$; for each of them, every row not yet used admits at most one point $x$ with $S_0\cup\{x\}$ reducible, so no further row of size $9$ fits, by Lemma~\ref{lem:basic}(v). Joining four configurations into a 4-cycle gives $39{,}604$ cases, none reducible. Hence $\M((\Z/15)^2)\le 83$.
+
+\FIFTEENEIGHTYONE
+
+\emph{Lower bound.} A 77-point growth order is listed in the repository; it was checked directly.
+
+\subsection*{(e) $C_3^2\times C_9$ and $(\Z/9)^3$}
+The three cosets of $C_3^2\times 3C_9\cong\F_3^3$ meet a reducible set in caps, so in at most $9$ points each. A 27-point set therefore has three full layers. With a first deleted point at the origin, layer $0$ is a $9$-cap containing $0$ and no pair $\{u,-u\}$ ($702$ choices), and the other layers are $9$-caps $C_1,C_2$ with $C_2\cap(-C_1)=\emptyset$ ($4{,}212$ ordered pairs). None of the $2{,}956{,}824$ candidates is reducible. A 26-point example is listed in the repository.
+
+For $(\Z/9)^3$, split into the $27$ cosets of $3(\Z/9)^3\cong\F_3^3$, each meeting $S$ in at most $9$ points. A line of the quotient $\F_3^3$ lifts to a coset of a subgroup isomorphic to $C_3^2\times C_9$, which contains at most $26$ points of $S$. So the full cosets form a cap in $\mathrm{AG}(3,3)$, which has at most $9$ points, and $|S|\le 9\cdot 9+18\cdot 8=225$.
+
+\section{Verification}
+
+Every computation was done twice by independently written programs, and the intermediate counts were compared. They agree exactly: the numbers of reducible $8$-, $9$- and $10$-subsets of $\F_5^2$ ($421{,}500$, $313{,}500$, $88{,}000$); the candidate counts in (c) and (e); the normalized solution counts and the $69$ affine classes in (d), including a SHA-256 fingerprint of the sorted canonical table of classes; the triangle and 4-cycle counts in (d); the numbers of normalized $(10,10,8)$ and $(10,9,9)$ line configurations; and the largest single-point extension counts ($10$ and $11$) in the exclusion of $82$. The sources, logs, examples and the LRAT certificates for (a) are in the accompanying repository. A short Python script checks all the examples with the standard library alone.
+
+\section{How the results were obtained}\label{sec:prov}
+The computations were carried out with AI systems, directed by the author.
+GPT-6.3 Astra (OpenAI) ran the searches for (b)--(e), proposed the arguments in (d) and (e), found the examples for (b), (d) and (e), and produced the LRAT certificates for (a).
+Claude (Anthropic) found (a) with its own search and independently re-implemented every other computation from its mathematical description, without running Astra's code; it treated Astra's examples and certificates only as data to be checked.
+The author takes responsibility for the content of this note, and welcomes corrections.
+
+\begin{thebibliography}{9}
+\bibitem{ER} C.~Elsholtz and A.~Roth, \emph{A tower of reducible sets and new lower bounds for three-term progression-free sets in $\F_p^n$ and in the integers}, arXiv:2611.40206, 2026.
+\bibitem{EP} T.~Bloom, Erd\H{o}s Problem \#142, \url{https://www.erdosproblems.com/142}.
+\bibitem{cakelpr} Y.~K.~Tan, M.~J.~H.~Heule and M.~O.~Myreen, \texttt{cake\_lpr}: verified propagation redundancy checking in CakeML, \url{https://github.com/tanyongkiam/cake_lpr}.
+\bibitem{lrattrim} A.~Biere, \texttt{lrat-trim}, \url{https://github.com/arminbiere/lrat-trim}.
+\end{thebibliography}
+\end{document}

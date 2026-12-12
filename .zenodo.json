@@ -1,0 +1,9 @@
+{
+  "title": "Upper bounds for non-midpoint reducible sets in small abelian groups",
+  "upload_type": "dataset",
+  "description": "<p>Computer-assisted results on the largest non-midpoint reducible subsets M(G) of small finite abelian groups, in the sense of Elsholtz and Roth (arXiv:2611.40206): M((Z/7)^2) = 19, M((Z/9)^2) = 30, M(C3 x C5^2) = 29, M(C3^2 x C9) = 26 and 77 &le; M((Z/15)^2) &le; 81. By Proposition 7.5(b) of Elsholtz and Roth, these give v_2 &le; 9/25 for the largest reducible area in the 2-dimensional torus (previously 2/5) and v_3 &le; 25/81 in dimension 3 (previously 1/3). Each result was obtained by one program and re-derived by an independently written one. The computations were carried out with the AI systems GPT-6.3 Astra (OpenAI) and Claude (Anthropic); see the note and README for who did what. The record contains a short note, the source code, the logs, the example sets and LRAT certificates.</p>",
+  "creators": [{"name": "Çıracıoğlu, Faruk Eren", "affiliation": "Independent Researcher, Türkiye"}],
+  "license": "cc-by-4.0",
+  "keywords": ["non-midpoint reducible sets", "three-term progressions", "Erdős problem 142", "computer-assisted proof", "LRAT certificates"],
+  "related_identifiers": [{"identifier": "arXiv:2611.40206", "relation": "references", "scheme": "arxiv"}]
+}

@@ -1,0 +1,13 @@
+10-subsets tried: 3268760, reducible: 88000
+X candidates: 6640
+GL(2,5) orbits of Y: 189
+  Y orbit 20/189, tests 2343920, hits 0
+  Y orbit 40/189, tests 4488640, hits 0
+  Y orbit 60/189, tests 7005200, hits 0
+  Y orbit 80/189, tests 9541680, hits 0
+  Y orbit 100/189, tests 12124640, hits 0
+  Y orbit 120/189, tests 14780640, hits 0
+  Y orbit 140/189, tests 17410080, hits 0
+  Y orbit 160/189, tests 19873520, hits 0
+  Y orbit 180/189, tests 22463120, hits 0
+route 2 total tests: 23505600, reducible 30-sets: 0

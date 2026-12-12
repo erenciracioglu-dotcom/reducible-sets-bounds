@@ -1,0 +1,12 @@
+case01 exit=0 secs=3 RESULT: VERIFIED (formula is unsatisfiable)
+case02 exit=0 secs=0 RESULT: VERIFIED (formula is unsatisfiable)
+case03 exit=0 secs=0 RESULT: VERIFIED (formula is unsatisfiable)
+case04 exit=0 secs=0 RESULT: VERIFIED (formula is unsatisfiable)
+case05 exit=0 secs=0 RESULT: VERIFIED (formula is unsatisfiable)
+case06 exit=0 secs=0 RESULT: VERIFIED (formula is unsatisfiable)
+case07 exit=0 secs=0 RESULT: VERIFIED (formula is unsatisfiable)
+case08 exit=0 secs=0 RESULT: VERIFIED (formula is unsatisfiable)
+case09 exit=0 secs=0 RESULT: VERIFIED (formula is unsatisfiable)
+case10 exit=0 secs=0 RESULT: VERIFIED (formula is unsatisfiable)
+case11 exit=0 secs=0 RESULT: VERIFIED (formula is unsatisfiable)
+ALLDONE

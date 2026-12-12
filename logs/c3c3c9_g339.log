@@ -1,0 +1,10 @@
+9-caps per layer: 2106 2106 2106
+9-caps in layer 0 containing 0: 702
+ordered pairs (C1,C2) with C2 disjoint from -C1: 4212
+27-set tests: 2956824, reducible: 0
+26-point witness: distinct=26 reducible=1
+26-point witness valid as a growth order: 1
+
+real	0m6.489s
+user	0m6.267s
+sys	0m0.000s

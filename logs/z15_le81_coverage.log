@@ -1,0 +1,3 @@
+deficit vectors: 12870 (C(16,8) = 12870)
+first-match counts: {'I': 9207, 'II': 1827, 'III': 1620, 'IV': 216, 'uncovered': 0}  Astra: I 9207, II 963, III 2484, IV 216, uncovered 0
+order I, III, II, IV: {'I': 9207, 'III': 2916, 'II': 531, 'IV': 216, 'uncovered': 0}

@@ -1,0 +1,41 @@
+# programs/z15/g15b.c, compiled with MSVC (cl /O2 /openmp), 24 threads; started 2026-12-12T10:18:56, done 10:28:25 (exit 0)
+reducible subsets of F5^2: size 8: 421500 (Astra 421,500), 9: 313500 (313,500), 10: 88000 (88,000)
+containing 0, no antipodal pair: 8: 57360 (57,360), 9: 35160 (35,160), 10: 6640 (6,640)
+GL(2,5) representatives: 9: 699 (699), 10: 189 (189)
+AGL(2,5) orbits of reducible 10-sets: 9 (Astra: 9 central ten-mask types)
+(10,10,9) lines:
+  first deletion in a 10-layer: (L1,L2) pairs 73799, tests 490025360, normalized hits 66
+  first deletion in the 9-layer: (L1,L2) pairs 3540, tests 124466400, normalized hits 16
+  labelled (10,10,9) lines: 1656000 (1,656,000 in the full run); anchors: 164
+(10,10,8) lines:
+  first deletion in a 10-layer: (L1,L2) pairs 346644, tests 2301716160, normalized hits 3494
+  first deletion in the 8-layer: (L1,L2) pairs 3540, tests 203054400, normalized hits 303
+  normalized records: 3797 (Astra 3,797)
+  labelled (10,10,8) lines with first layer among the 90 anchor masks: 96592
+(10,9,9) lines:
+  first deletion in the 10-layer: (L1,L2) pairs 886698, tests 5887674720, normalized hits 10170
+  first deletion in a 9-layer: (L1,L2) pairs 73799, tests 2594772840, normalized hits 4591
+  normalized records: 14761 (Astra 14,761)
+  labelled (10,9,9) lines with the 10-layer an AGL representative: 20218
+sample re-tests of catalogue entries: 0 bad
+  star centre type 0: 3004 lines through the centre; pair-2 trials 4515012, reducible 984932; pair-3 trials 2052, reducible 64-point stars 0, max single-point extensions -1
+  star centre type 1: 1086 lines through the centre; pair-2 trials 590784, reducible 137872; pair-3 trials 112, reducible 64-point stars 0, max single-point extensions -1
+  star centre type 2: 2310 lines through the centre; pair-2 trials 2670360, reducible 492748; pair-3 trials 122, reducible 64-point stars 0, max single-point extensions -1
+  star centre type 3: 2836 lines through the centre; pair-2 trials 4024284, reducible 554504; pair-3 trials 216, reducible 64-point stars 0, max single-point extensions -1
+  star centre type 4: 1836 lines through the centre; pair-2 trials 1687284, reducible 185780; pair-3 trials 30, reducible 64-point stars 0, max single-point extensions -1
+  star centre type 5: 2324 lines through the centre; pair-2 trials 2702812, reducible 504004; pair-3 trials 994, reducible 64-point stars 0, max single-point extensions -1
+  star centre type 6: 4434 lines through the centre; pair-2 trials 9834612, reducible 1401476; pair-3 trials 2574, reducible 64-point stars 2, max single-point extensions 10
+  star centre type 7: 594 lines through the centre; pair-2 trials 177012, reducible 44668; pair-3 trials 0, reducible 64-point stars 0, max single-point extensions -1
+  star centre type 8: 1794 lines through the centre; pair-2 trials 1611012, reducible 467220; pair-3 trials 16, reducible 64-point stars 0, max single-point extensions -1
+Case II (star): pair-2 trials 27813172 (4773204 reducible), pair-3 trials 6116, reducible 64-point stars 2, largest single-point extension count 10 -> largest reducible superset <= 74
+Case III (triangle with reduced sides): joins 95612, reducible 55-point triangles 16090, 9-row trials 210, reducible 64-point sets 8, largest single-point extension count 11 -> largest reducible superset <= 75
+  parallelogram pattern (9 on DA:0 AB:1 BE:0): joins 54496, reducible 0
+  parallelogram pattern (9 on DA:0 AB:2 BE:1): joins 108770, reducible 0
+  parallelogram pattern (9 on DA:0 AB:2 BE:2): joins 108770, reducible 0
+  parallelogram pattern (9 on DA:1 AB:0 BE:1): joins 54496, reducible 0
+  parallelogram pattern (9 on DA:1 AB:0 BE:2): joins 54496, reducible 0
+  parallelogram pattern (9 on DA:2 AB:1 BE:0): joins 54496, reducible 0
+  parallelogram pattern (9 on DA:2 AB:2 BE:1): joins 108770, reducible 0
+  parallelogram pattern (9 on DA:2 AB:2 BE:2): joins 108770, reducible 0
+Case IV (parallelogram): joins 653064, reducible configurations 0
+RESULT: cases II-IV excluded; with case I and the coverage check, no reducible 82-point set exists, so M(15,2) <= 81
